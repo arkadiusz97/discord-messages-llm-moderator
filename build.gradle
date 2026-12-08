@@ -1,5 +1,5 @@
 plugins {
-	id 'java'
+id 'java'
 	/*
 	todo: Upgrade Spring Boot, when Ollama dependency will be compatible with Spring Boot newer version.
 	*/

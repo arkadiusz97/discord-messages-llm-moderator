@@ -84,6 +84,8 @@ public class MessagesListenerTest {
             assertThat(sent.messageContent()).isEqualTo(messageContent);
             assertThat(sent.channelId()).isEqualTo(channelId);
             assertThat(sent.messageId()).isEqualTo(messageId);
+            assertThat(sent.serverId()).isEqualTo(serverId);
+            assertThat(sent.userId()).isEqualTo(userId);
         }
 
         verify(logout, times(1)).block();

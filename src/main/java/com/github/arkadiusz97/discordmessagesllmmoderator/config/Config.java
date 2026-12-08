@@ -1,6 +1,9 @@
 package com.github.arkadiusz97.discordmessagesllmmoderator.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import discord4j.common.JacksonResources;
 import discord4j.core.DiscordClientBuilder;
+import discord4j.discordjson.possible.PossibleModule;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.gateway.intent.Intent;
 import discord4j.gateway.intent.IntentSet;
@@ -55,8 +58,17 @@ public class Config {
     }
 
     @Bean
-    public GatewayDiscordClient gatewayDiscordClient(@Value("${app.discord-bot-token}") String discordBotToken) {
+    public JacksonResources discordJacksonResources() {
+        var mapper = new ObjectMapper()
+                .registerModule(new PossibleModule().configureReadNullAsAbsent(true));
+        return JacksonResources.createFromObjectMapper(mapper);
+    }
+
+    @Bean
+    public GatewayDiscordClient gatewayDiscordClient(@Value("${app.discord-bot-token}") String discordBotToken,
+            JacksonResources discordJacksonResources) {
         return DiscordClientBuilder.create(discordBotToken)
+                .setJacksonResources(discordJacksonResources)
                 .build()
                 .gateway()
                 .setEnabledIntents(IntentSet.of(
